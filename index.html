@@ -1,0 +1,755 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مهندسة الرياضيات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style id="pageCss">
+/* Layout concept: drafting-table worksheet. Graph-paper ground, ink-blue linework, one orange mark for unknowns. */
+:root{
+  --bg:#eef3f6; --paper:#fbfdfe; --ink:#10212e; --muted:#4f6676; --line:#c9d8e1; --grid:rgba(16,80,110,.07);
+  --accent:#0a6f8f; --on-accent:#ffffff; --soft:#e3eef4; --mark:#c2410c; --good:#13795b; --bad:#b42318;
+  --c-wa:#0f8a5f; --c-tg:#1c78b8; --c-ig:#b5296f; --c-grp:#0a7f78; --c-call:#a85008;
+  --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --f-head:"Readex Pro","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1822; --paper:#12232f; --ink:#e6f0f5; --muted:#9bb2c1; --line:#27434f; --grid:rgba(120,200,235,.07);
+    --accent:#53c4e6; --on-accent:#06222d; --soft:#183240; --mark:#ff9a62; --good:#4ade9a; --bad:#ff8a80;
+    --c-wa:#4ade9a; --c-tg:#6cc3f5; --c-ig:#f587bd; --c-grp:#4fd1c5; --c-call:#f4b45f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1822; --paper:#12232f; --ink:#e6f0f5; --muted:#9bb2c1; --line:#27434f; --grid:rgba(120,200,235,.07);
+  --accent:#53c4e6; --on-accent:#06222d; --soft:#183240; --mark:#ff9a62; --good:#4ade9a; --bad:#ff8a80;
+  --c-wa:#4ade9a; --c-tg:#6cc3f5; --c-ig:#f587bd; --c-grp:#4fd1c5; --c-call:#f4b45f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;direction:rtl;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;min-height:100%}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-family:var(--f-head);font-size:1.35rem;font-weight:700;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px}
+.chip{display:inline-block;font-family:var(--f-head);font-size:.8rem;font-weight:600;letter-spacing:.3px;color:var(--accent);
+  border:1px solid var(--accent);border-radius:999px;padding:1px 12px}
+.btn{font:600 1rem var(--f-body);cursor:pointer;border-radius:9px;padding:9px 18px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+label.fl{display:block;font-weight:600;margin-bottom:6px}
+.input{width:100%;font:500 1.05rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.input:focus{border-color:var(--accent)}
+.err{color:var(--bad);font-weight:600;min-height:1.6em;margin-top:6px}
+.ok{color:var(--good);font-weight:600}
+.m{direction:ltr;unicode-bidi:isolate;font-family:var(--f-mono);font-size:.93em;white-space:nowrap}
+.math{direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.95rem;background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0 0;overflow-x:auto;white-space:nowrap}
+
+/* gate */
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.gate-form{display:grid;gap:12px}
+.gate-form h2{font-size:1.7rem}
+.gate-form .lead{color:var(--muted)}
+.links{display:grid;gap:10px}
+.lnk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.lnk:hover{border-color:var(--c)}
+.lnk .ic{flex:none;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.lnk .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lnk span{font-weight:600;line-height:1.5}
+.lnk .num{display:block;font-family:var(--f-mono);font-weight:500;color:var(--muted);font-size:.9rem}
+.c-wa{--c:var(--c-wa)}.c-tg{--c:var(--c-tg)}.c-ig{--c:var(--c-ig)}.c-grp{--c:var(--c-grp)}.c-call{--c:var(--c-call)}
+
+/* main */
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.lesson{margin:10px 0 18px}
+.lesson h1{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.lesson p{color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:2px solid var(--line)}
+.tab{font:600 1.05rem var(--f-head);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 18px;cursor:pointer;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.stack{display:grid;gap:18px}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.formulas div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.formulas b{display:block;font-family:var(--f-head);font-size:.9rem;color:var(--accent)}
+.formulas .m{display:block;margin-top:2px}
+.plan{margin:12px 0 0;padding-right:22px;color:var(--ink)}
+.prob-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.prob-head h3{font-size:1.15rem}
+.prob-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
+.fig{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px}
+.tri{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;direction:ltr}
+.tri-shape{fill:var(--soft);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.tri-right{stroke:var(--ink);fill:none;stroke-width:1.5}
+.tri-arc{stroke:var(--accent);fill:none;stroke-width:2}
+.tri-txt{fill:var(--ink);font:500 13px var(--f-mono)}
+.tri-v{font-weight:700;font-size:15px}
+.tri-unk{fill:var(--mark);font-weight:700}
+.tri-found{fill:var(--accent);font-weight:700}
+.steps{margin:12px 0 0;padding-right:24px;display:grid;gap:10px}
+.steps li::marker{color:var(--accent);font-weight:700}
+.steps li.final .math{background:var(--accent);color:var(--on-accent)}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pending{color:var(--muted);margin-top:10px}
+
+/* exam */
+.exam-intro{display:grid;gap:14px;max-width:620px}
+.exam-intro ul{margin:0;padding-right:20px;color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.chk input{width:20px;height:20px;margin-top:5px;accent-color:var(--accent)}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:600;margin-bottom:8px;flex-wrap:wrap}
+.q-text{font-size:1.15rem;font-weight:600;margin:14px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.opt{font:600 1.05rem var(--f-mono);direction:ltr;text-align:center;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{font:700 3rem var(--f-head);color:var(--accent);line-height:1.1}
+.res-top{display:grid;gap:10px}
+.review{display:grid;gap:10px;margin-top:6px}
+.review details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.review summary{cursor:pointer;font-weight:600}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.msgbox{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px;font-size:.95rem}
+
+/* teacher */
+.teacher{margin-bottom:18px;border-color:var(--mark)}
+.teacher summary{cursor:pointer;font:600 1rem var(--f-head);color:var(--mark)}
+.teacher .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.teacher .hint{color:var(--muted);font-size:.88rem;margin-top:4px}
+footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
+
+@media (max-width:760px){
+  .gate{grid-template-columns:minmax(0,1fr)}
+  .prob-body{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar i{transition:width .3s ease}
+}
+</style>
+<div id="app"></div>
+<script id="cfg" type="application/json">{"pw":"3b2f1d9327f1f90d7f80a398d61b30377b6d0ea4fef86d9ba01c8dc48d152095","salt":"mh10x","wa":"96569943365"}</script>
+<script id="pageJs">
+(function(){
+'use strict';
+var TITLE='مهندسة الرياضيات';
+var META='<meta name="claude:viewport-fit-sides" content="cover">';
+var FONT='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">';
+var cfg;
+try{cfg=JSON.parse(document.getElementById('cfg').textContent);}catch(e){cfg={pw:'',salt:'',wa:'96569943365'};}
+document.documentElement.lang='ar';
+document.documentElement.dir='rtl';
+var app=document.getElementById('app');
+var isTeacher=false;
+
+/* ---------- helpers ---------- */
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function rich(str,parent){
+  String(str).split(/(⟦[^⟧]*⟧)/).forEach(function(p){
+    if(!p)return;
+    if(p.charAt(0)==='⟦'){var b=el('bdi','m',p.slice(1,-1));b.dir='ltr';parent.appendChild(b);}
+    else parent.appendChild(document.createTextNode(p));
+  });
+  return parent;
+}
+function P(str,cls){return rich(str,el('p',cls));}
+function M(str){var d=el('div','math',str);d.dir='ltr';return d;}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[ri(0,a.length-1)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rad(d){return d*Math.PI/180;}
+function deg(r){return r*180/Math.PI;}
+function sin(d){return Math.sin(rad(d));}
+function cos(d){return Math.cos(rad(d));}
+function tan(d){return Math.tan(rad(d));}
+function asin(x){return deg(Math.asin(x));}
+function acos(x){return deg(Math.acos(x));}
+function atan(x){return deg(Math.atan(x));}
+function n(x,d){return parseFloat((+x).toFixed(d==null?2:d)).toString();}
+function norm(p){return String(p).trim().toLowerCase().replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);});}
+function sha(s){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join('');
+  });
+}
+var SVGNS='http://www.w3.org/2000/svg';
+function S(tag,attrs){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function ST(txt,attrs,cls){var e=S('text',attrs);e.setAttribute('class','tri-txt'+(cls?' '+cls:''));e.textContent=txt;return e;}
+
+var ICONS={
+  wa:'<path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/><path d="M9 9.2c.3 2.2 2.4 4.3 4.6 4.6l1.1-1.1-1.7-1-.8.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.8-1-1.7L9 9.2z"/>',
+  tg:'<path d="M21 4L3 11l6 2.2L11 20l3-4.5 4.5 3.3L21 4z"/><path d="M9 13.2L21 4"/>',
+  ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8" fill="currentColor"/>',
+  grp:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.5-3.2 2.8-5 5.5-5s5 1.8 5.5 5"/><path d="M15.5 14.4c2.6-.4 4.5 1 5 4.1"/>',
+  call:'<path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5"/><rect x="17" y="13" width="3.5" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>'
+};
+function icon(name){var s=S('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});s.innerHTML=ICONS[name];return s;}
+
+function brand(){
+  var b=el('div','brand');
+  var s=S('svg',{viewBox:'0 0 44 44','aria-hidden':'true'});
+  s.innerHTML='<path d="M6 38V8l32 30z" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/><path d="M6 30h8v8" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M26 38a20 20 0 0 0-6-14" fill="none" stroke="var(--mark)" stroke-width="2.4" stroke-linecap="round"/>';
+  b.appendChild(s);
+  var t=el('div');
+  t.appendChild(el('b',null,TITLE));
+  t.appendChild(el('small',null,'شرح تفاعلي واختبارات'));
+  b.appendChild(t);
+  return b;
+}
+
+/* ---------- triangle drawing ---------- */
+function drawTri(spec,solved){
+  var v=spec.v,h=spec.h,nm=spec.names||{L:'C',R:'B',T:'A'};
+  var sd=spec.side||{},an=spec.ang||{};
+  var s=Math.min(205/h,135/v),W=h*s,H=v*s,x0=40,y0=172;
+  var Lx=x0,Ly=y0,Rx=x0+W,Ry=y0,Tx=x0+W,Ty=y0-H,Ln=Math.sqrt(W*W+H*H);
+  var svg=S('svg',{viewBox:'0 0 320 215',role:'img','class':'tri'});
+  svg.setAttribute('aria-label','رسم المثلث القائم');
+  function lab(x,attrs,extra){
+    if(x==null||x==='')return;
+    var t,c=extra||'';
+    if(Array.isArray(x)){if(solved){t=x[1];c+=' tri-found';}else{t=x[0];c+=' tri-unk';}}
+    else t=x;
+    if(t==='')return;
+    svg.appendChild(ST(t,attrs,c));
+  }
+  svg.appendChild(S('polygon',{points:Lx+','+Ly+' '+Rx+','+Ry+' '+Tx+','+Ty,'class':'tri-shape'}));
+  var q=Math.min(14,W*.3,H*.3);
+  svg.appendChild(S('path',{d:'M'+(Rx-q)+','+Ry+' L'+(Rx-q)+','+(Ry-q)+' L'+Rx+','+(Ry-q),'class':'tri-right'}));
+  svg.appendChild(ST(nm.L,{x:Lx-15,y:Ly+5,'text-anchor':'middle'},'tri-v'));
+  svg.appendChild(ST(nm.R,{x:Rx+15,y:Ry+5,'text-anchor':'middle'},'tri-v'));
+  svg.appendChild(ST(nm.T,{x:Tx+15,y:Ty-4,'text-anchor':'middle'},'tri-v'));
+  var r=24,tL=Math.atan2(H,W);
+  if(an.L){
+    svg.appendChild(S('path',{d:'M'+(Lx+r)+','+Ly+' A'+r+','+r+' 0 0 0 '+(Lx+r*Math.cos(tL))+','+(Ly-r*Math.sin(tL)),'class':'tri-arc'}));
+    lab(an.L,{x:Lx+(r+30)*Math.cos(tL/2),y:Ly-(r+14)*Math.sin(tL/2)+4,'text-anchor':'middle'});
+  }
+  if(an.T){
+    var ux=-W/Ln,uy=H/Ln;
+    svg.appendChild(S('path',{d:'M'+Tx+','+(Ty+r)+' A'+r+','+r+' 0 0 1 '+(Tx+r*ux)+','+(Ty+r*uy),'class':'tri-arc'}));
+    var bx=ux,by=1+uy,bl=Math.sqrt(bx*bx+by*by);
+    lab(an.T,{x:Tx+(r+26)*bx/bl,y:Ty+(r+14)*by/bl+4,'text-anchor':'middle'});
+  }
+  lab(sd.v,{x:Rx+10,y:(Ty+Ry)/2+4,'text-anchor':'start'});
+  lab(sd.h,{x:(Lx+Rx)/2,y:Ly+22,'text-anchor':'middle'});
+  lab(sd.hyp,{x:(Lx+Tx)/2-14*H/Ln,y:(Ly+Ty)/2-14*W/Ln+4,'text-anchor':'middle'});
+  return svg;
+}
+
+/* ---------- explanation problems ---------- */
+var D='°';
+function p0(){
+  var th=ri(25,60),d=ri(8,24),ab=d/sin(th);
+  return{
+    statement:'حاول سباح في منطقة الخيران الانتقال من النقطة A إلى النقطة B فجرفه التيار. المسافة بين الضفتين ⟦BD = '+d+' m⟧ والزاوية عند A تساوي ⟦'+th+D+'⟧. ما المسافة التي قطعها السباح؟',
+    spec:{v:d,h:d/tan(th),names:{L:'A',R:'D',T:'B'},side:{v:d+' m',hyp:['AB = ?','AB = '+n(ab)+' m']},ang:{L:th+D}},
+    steps:[
+      {t:'نحدد المعطيات: الزاوية ⟦A = '+th+D+'⟧ والضلع المقابل لها ⟦BD = '+d+' m⟧. المطلوب هو الوتر ⟦AB⟧.'},
+      {t:'الضلع المقابل والوتر يرتبطان بنسبة الجيب.',m:'sin('+th+D+') = BD / AB = '+d+' / AB'},
+      {t:'نحل المعادلة لإيجاد AB.',m:'AB = '+d+' / sin('+th+D+')'},
+      {t:'نحسب بالآلة الحاسبة على وضع الدرجات، أي أن السباح قطع حوالي '+Math.round(ab)+' متراً.',m:'AB ≈ '+n(ab)+' m',f:1}
+    ]};
+}
+function p1(){
+  var a=ri(3,9),b=ri(4,15);if(a===b)b++;
+  var hy=Math.sqrt(a*a+b*b),g=atan(a/b),al=90-g;
+  return{
+    statement:'حل المثلث ABC القائم في B إذا علم أن ⟦AB = '+a+' cm⟧ و ⟦BC = '+b+' cm⟧.',
+    spec:{v:a,h:b,side:{v:a+' cm',h:b+' cm',hyp:['AC = ?','AC = '+n(hy)+' cm']},ang:{L:['γ = ?','γ = '+n(g)+D],T:['α = ?','α = '+n(al)+D]}},
+    steps:[
+      {t:'المجاهيل هي ⟦AC⟧ و ⟦α⟧ و ⟦γ⟧. نبدأ بالوتر باستخدام نظرية فيثاغورث.',m:'(AC)² = (AB)² + (BC)²'},
+      {t:'نعوض القيمتين المعلومتين.',m:'AC = √('+a+'² + '+b+'²) = √'+(a*a+b*b)+' ≈ '+n(hy)+' cm'},
+      {t:'الزاوية γ مقابلة للضلع AB ومجاورة للضلع BC، فنستخدم الظل.',m:'tan γ = AB / BC = '+a+' / '+b+'\nγ = tan⁻¹('+a+'/'+b+') ≈ '+n(g)+D},
+      {t:'مجموع الزاويتين الحادتين في المثلث القائم يساوي 90°.',m:'α = 90° − '+n(g)+'° = '+n(al)+D,f:1}
+    ]};
+}
+function p2(){
+  var al=ri(25,70),ab=ri(5,14),g=90-al,cb=ab*tan(al),ca=ab/cos(al);
+  return{
+    statement:'حل المثلث ABC القائم في B إذا علم أن ⟦α = '+al+D+'⟧ و ⟦AB = '+ab+' cm⟧.',
+    spec:{v:ab,h:cb,side:{v:ab+' cm',h:['CB = ?','CB = '+n(cb)+' cm'],hyp:['CA = ?','CA = '+n(ca)+' cm']},ang:{L:['γ = ?','γ = '+g+D],T:'α = '+al+D}},
+    steps:[
+      {t:'نوجد الزاوية γ لأن مجموع الحادتين 90°.',m:'γ = 90° − '+al+'° = '+g+D},
+      {t:'الضلع CB مقابل للزاوية α والضلع AB مجاور لها، فنستخدم الظل.',m:'tan('+al+D+') = CB / AB = CB / '+ab+'\nCB = '+ab+' tan('+al+D+') ≈ '+n(cb)+' cm'},
+      {t:'الضلع AB مجاور للزاوية α والمطلوب الوتر، فنستخدم جيب التمام.',m:'cos('+al+D+') = AB / CA = '+ab+' / CA\nCA = '+ab+' / cos('+al+D+') ≈ '+n(ca)+' cm'},
+      {t:'هل توجد طريقة أخرى لإيجاد CA؟ نعم، نظرية فيثاغورث بعد معرفة CB.',m:'CA = √('+ab+'² + '+n(cb)+'²) ≈ '+n(Math.sqrt(ab*ab+cb*cb))+' cm',f:1}
+    ]};
+}
+function p3(){
+  var H=ri(20,60),th=ri(20,70),bc=H*cos(th),ac=H*sin(th);
+  return{
+    statement:'حل المثلث ABC القائم في C إذا علم أن ⟦BA = '+H+' cm⟧ و ⟦m(B) = '+th+D+'⟧.',
+    spec:{v:ac,h:bc,names:{L:'B',R:'C',T:'A'},side:{hyp:H+' cm',h:['BC = ?','BC = '+n(bc)+' cm'],v:['AC = ?','AC = '+n(ac)+' cm']},ang:{L:th+D,T:['α = ?','α = '+(90-th)+D]}},
+    steps:[
+      {t:'نوجد الزاوية α.',m:'α = 90° − '+th+'° = '+(90-th)+D},
+      {t:'الضلع BC مجاور للزاوية B والوتر معلوم، فنستخدم جيب التمام.',m:'cos('+th+D+') = BC / BA = BC / '+H+'\nBC = '+H+' cos('+th+D+') ≈ '+n(bc)+' cm'},
+      {t:'الضلع AC مقابل للزاوية B، فنستخدم الجيب.',m:'sin('+th+D+') = AC / BA = AC / '+H+'\nAC = '+H+' sin('+th+D+') ≈ '+n(ac)+' cm',f:1}
+    ]};
+}
+function p4(){
+  var H=ri(10,25),a=ri(4,H-4),bc=Math.sqrt(H*H-a*a),g=asin(a/H),al=90-g;
+  return{
+    statement:'حل المثلث ABC القائم في B إذا علم أن الوتر ⟦AC = '+H+' cm⟧ و ⟦AB = '+a+' cm⟧.',
+    spec:{v:a,h:bc,side:{v:a+' cm',h:['BC = ?','BC = '+n(bc)+' cm'],hyp:H+' cm'},ang:{L:['γ = ?','γ = '+n(g)+D],T:['α = ?','α = '+n(al)+D]}},
+    steps:[
+      {t:'نعلم الوتر وأحد الضلعين، فنوجد الضلع الثالث بفيثاغورث.',m:'(BC)² = (AC)² − (AB)² = '+H+'² − '+a+'² = '+(H*H-a*a)+'\nBC ≈ '+n(bc)+' cm'},
+      {t:'الضلع AB مقابل للزاوية γ والوتر معلوم، فنستخدم الجيب.',m:'sin γ = AB / AC = '+a+' / '+H+'\nγ = sin⁻¹('+a+'/'+H+') ≈ '+n(g)+D},
+      {t:'نوجد الزاوية α.',m:'α = 90° − '+n(g)+'° = '+n(al)+D,f:1}
+    ]};
+}
+function p5(){
+  var L=pick([4,4.5,5,5.5,6,7]),d=pick([1,1.5,2]),ht=Math.sqrt(L*L-d*d),gb=acos(d/L),aw=90-gb;
+  return{
+    statement:'يستند سلم AB طوله '+L+' متراً بطرفه A على حائط عمودي وبطرفه B على أرض أفقية، ويبعد '+d+' متراً عن الحائط. أوجد ارتفاع الطرف A عن الأرض وزاويتي ميل السلم على الأرض وعلى الحائط.',
+    spec:{v:ht,h:d,names:{L:'B',R:'O',T:'A'},side:{hyp:L+' m',h:d+' m',v:['OA = ?','OA = '+n(ht)+' m']},ang:{L:['?',n(gb)+D],T:['?',n(aw)+D]}},
+    steps:[
+      {t:'نرمز لنقطة الحائط الواقعة فوق الطرف B بالرمز O. الارتفاع OA ضلع في مثلث قائم وتره السلم.',m:'(OA)² = (AB)² − (OB)² = '+L+'² − '+d+'²\nOA ≈ '+n(ht)+' m'},
+      {t:'زاوية ميل السلم على الأرض هي الزاوية عند B. الضلع OB مجاور لها، فنستخدم جيب التمام.',m:'cos B = OB / AB = '+d+' / '+L+'\nB = cos⁻¹('+d+'/'+L+') ≈ '+n(gb)+D},
+      {t:'زاوية ميل السلم على الحائط هي الزاوية عند A.',m:'A = 90° − '+n(gb)+'° = '+n(aw)+D,f:1}
+    ]};
+}
+function p6(){
+  var th,H,a,ok=Math.random()<0.4;
+  if(ok){H=pick([10,12,14,16,18,20]);a=H/2;th=30;}
+  else{
+    do{th=pick([35,40,45,50,55]);H=ri(10,16);a=ri(4,H-3);}while(Math.abs(sin(th)-a/H)<0.05);
+  }
+  var s1=sin(th),s2=a/H,bc=Math.sqrt(H*H-a*a);
+  var steps=[
+    {t:'قبل الحل نتأكد أن الزاوية تتفق مع طولي الضلعين. نحسب الجيب من الزاوية.',m:'sin('+th+D+') = '+n(s1,4)},
+    {t:'ثم نحسب النسبة نفسها من طولي الضلعين: المقابل ÷ الوتر.',m:'AB / AC = '+a+' / '+H+' = '+n(s2,4)}
+  ];
+  if(ok){
+    steps.push({t:'القيمتان متساويتان، فالمعطيات متسقة ويمكن إكمال الحل.',m:'BC = √('+H+'² − '+a+'²) ≈ '+n(bc)+' cm\nα = 90° − '+th+'° = '+(90-th)+D,f:1});
+  }else{
+    steps.push({t:'القيمتان مختلفتان، فالمعطيات متناقضة ولا يوجد مثلث قائم بهذه القياسات. إذن لا يمكن حل المسألة، وطريقة إبراهيم في التحقق أولاً هي الصحيحة.',m:'sin('+th+D+') ≠ '+a+' / '+H,f:1});
+  }
+  return{
+    statement:'فكر معي: في المثلث ABC القائم في B: ⟦AC = '+H+' cm⟧ و ⟦AB = '+a+' cm⟧ و ⟦C = '+th+D+'⟧. هل يمكن حل المثلث؟ تحقق من المعطيات قبل أن تبدأ.',
+    spec:{v:a,h:bc,side:{v:a+' cm',hyp:H+' cm',h:['BC = ?',ok?'BC = '+n(bc)+' cm':'BC = ?']},ang:{L:th+D}},
+    steps:steps};
+}
+var PROBS=[
+  {title:'مسألة الدرس: السباح والتيار',make:p0},
+  {title:'مثال 1: معلوم ضلعان',make:p1},
+  {title:'مثال 2: معلوم زاوية وضلع مجاور',make:p2},
+  {title:'مثال 3: معلوم الوتر وزاوية',make:p3},
+  {title:'تحقق من فهمك: معلوم الوتر وضلع',make:p4},
+  {title:'تمرين: السلم والحائط',make:p5},
+  {title:'فكر معي: هل المعطيات صحيحة؟',make:p6}
+];
+
+function problemCard(def,idx){
+  var card=el('article','card');
+  var head=el('div','prob-head');
+  head.appendChild(el('h3',null,def.title));
+  head.appendChild(el('span','chip','المسألة '+(idx+1)));
+  card.appendChild(head);
+  var body=el('div','prob-body');
+  var left=el('div'),stmt=el('div'),steps=el('ol','steps'),ctr=el('div','ctr');
+  var fig=el('div','fig');
+  var bNext=el('button','btn btn-primary'),bAll=el('button','btn','اعرض الحل كاملاً'),bNew=el('button','btn','أرقام جديدة');
+  bNext.type=bAll.type=bNew.type='button';
+  ctr.appendChild(bNext);ctr.appendChild(bAll);ctr.appendChild(bNew);
+  left.appendChild(stmt);left.appendChild(steps);left.appendChild(ctr);
+  body.appendChild(left);body.appendChild(fig);card.appendChild(body);
+  var inst,shown;
+  function render(){
+    fig.replaceChildren(drawTri(inst.spec,shown>=inst.steps.length));
+    steps.replaceChildren();
+    for(var i=0;i<shown;i++){
+      var st=inst.steps[i],li=el('li',st.f?'final':'');
+      if(st.t)li.appendChild(P(st.t));
+      if(st.m)li.appendChild(mathBlock(st.m));
+      steps.appendChild(li);
+    }
+    var done=shown>=inst.steps.length;
+    bNext.disabled=done;bAll.disabled=done;
+    bNext.textContent=shown===0?'ابدأ الحل':'الخطوة التالية';
+  }
+  function mathBlock(s){
+    var wrap=el('div');
+    s.split('\n').forEach(function(line){wrap.appendChild(M(line));});
+    return wrap;
+  }
+  function load(){
+    inst=def.make();shown=0;
+    stmt.replaceChildren(P(inst.statement));
+    render();
+  }
+  bNext.addEventListener('click',function(){if(shown<inst.steps.length){shown++;render();}});
+  bAll.addEventListener('click',function(){shown=inst.steps.length;render();});
+  bNew.addEventListener('click',load);
+  load();
+  return card;
+}
+
+function explainPanel(){
+  var box=el('div','stack');
+  var c=el('section','card');
+  c.appendChild(el('h2',null,'فكرة الدرس'));
+  c.appendChild(P('حل المثلث القائم يعني إيجاد قياسات زواياه وأطوال أضلاعه المجهولة. نحتاج غالباً إلى ثلاثة عناصر معلومة، أحدها على الأقل طول ضلع.',''));
+  var fm=el('div','formulas');
+  [['الجيب','sin θ = opp / hyp'],['جيب التمام','cos θ = adj / hyp'],['الظل','tan θ = opp / adj'],['فيثاغورث','(AC)² = (AB)² + (BC)²'],['الزاويتان الحادتان','α + γ = 90°']].forEach(function(f){
+    var d=el('div');d.appendChild(el('b',null,f[0]));d.appendChild(el('span','m',f[1]));fm.appendChild(d);
+  });
+  c.appendChild(fm);
+  var pl=el('ol','plan');
+  ['ارسم المثلث وحدد المعلوم والمجهول، وعلّم الضلع المقابل والمجاور والوتر بالنسبة للزاوية.','اختر النسبة التي تجمع المجهول بمعلومين: جيب أو جيب تمام أو ظل، أو فيثاغورث للأضلاع.','اضبط الآلة الحاسبة على الدرجات ثم احسب، وتحقق أن الوتر هو أطول الأضلاع.'].forEach(function(t){pl.appendChild(el('li',null,t));});
+  c.appendChild(pl);
+  var note=P('كل مسألة أدناه بأرقام مختلفة عن الكتاب، وزر «أرقام جديدة» يعطيك أرقاماً جديدة لتتدرب على الطريقة نفسها.','pending');
+  c.appendChild(note);
+  box.appendChild(c);
+  PROBS.forEach(function(d,i){box.appendChild(problemCard(d,i));});
+  return box;
+}
+
+/* ---------- exam ---------- */
+function mkOpts(c,ds,fmt){
+  var set=[fmt(c)];
+  ds.forEach(function(d){
+    if(!isFinite(d)||d<=0)return;
+    var s=fmt(d);
+    if(set.indexOf(s)<0&&Math.abs(d-c)/c>0.03)set.push(s);
+  });
+  var k=1;
+  while(set.length<4&&k<30){
+    var d2=c*(1+0.14*k*(k%2?1:-1));k++;
+    var s2=fmt(d2);
+    if(d2>0&&set.indexOf(s2)<0)set.push(s2);
+  }
+  set=set.slice(0,4);
+  var order=shuffle([0,1,2,3]);
+  return{opts:order.map(function(i){return set[i];}),ans:order.indexOf(0)};
+}
+function mk(q,spec,c,ds,fmt,exp){var o=mkOpts(c,ds,fmt);return{q:q,spec:spec,opts:o.opts,ans:o.ans,exp:exp,pick:-1};}
+function fa(x){return n(x,1)+D;}
+function fl(x){return n(x,1);}
+function fi(x){return Math.round(x)+D;}
+
+var QT=[
+function(){var a=ri(4,9),b=ri(a+2,16),c=atan(a/b);
+  return mk('في المثلث ABC القائم في B: ⟦AB = '+a+'⟧ و ⟦BC = '+b+'⟧. قياس الزاوية ⟦C⟧ يساوي تقريباً:',
+    {v:a,h:b,side:{v:String(a),h:String(b)},ang:{L:['C = ?','C = ?']}},c,[atan(b/a),90-c,c+9],fa,
+    {t:'الضلع AB مقابل للزاوية C والضلع BC مجاور لها، فنستخدم الظل.',m:'tan C = '+a+'/'+b+'  →  C = tan⁻¹('+n(a/b,3)+') ≈ '+n(c,1)+D});},
+function(){var a=ri(5,9),H=ri(a+3,18),c=asin(a/H);
+  return mk('في المثلث ABC القائم في C: ⟦AC = '+a+'⟧ و ⟦AB = '+H+'⟧. قياس الزاوية ⟦B⟧ يساوي تقريباً:',
+    {v:a,h:Math.sqrt(H*H-a*a),names:{L:'B',R:'C',T:'A'},side:{v:String(a),hyp:String(H)},ang:{L:['B = ?','B = ?']}},c,[acos(a/H),atan(a/H),90-c],fa,
+    {t:'الضلع AC مقابل للزاوية B والوتر AB معلوم، فنستخدم الجيب.',m:'sin B = '+a+'/'+H+'  →  B = sin⁻¹('+n(a/H,3)+') ≈ '+n(c,1)+D});},
+function(){var H=ri(12,30),th=ri(20,60),x=H*sin(th);
+  return mk('في الشكل المقابل (الوتر '+H+' والزاوية ⟦'+th+D+'⟧) قيمة ⟦x⟧ المقابل للزاوية تساوي تقريباً:',
+    {v:x,h:H*cos(th),side:{hyp:String(H),v:['x','x']},ang:{L:th+D}},x,[H*cos(th),H*tan(th),H/sin(th)],fl,
+    {t:'الضلع x مقابل للزاوية والوتر معلوم، فنستخدم الجيب.',m:'x = '+H+' sin('+th+D+') ≈ '+n(x,1)});},
+function(){var s=ri(6,15),th=ri(30,65),x=s/cos(th);
+  return mk('في المثلث ABC القائم في B: ⟦AB = '+s+'⟧ والزاوية ⟦A = '+th+D+'⟧. طول الوتر ⟦x = AC⟧ يساوي تقريباً:',
+    {v:s,h:s*tan(th),side:{v:String(s),hyp:['x','x']},ang:{T:th+D}},x,[s*cos(th),s/sin(th),s*tan(th)],fl,
+    {t:'الضلع AB مجاور للزاوية A والمطلوب الوتر، فنستخدم جيب التمام.',m:'x = '+s+' / cos('+th+D+') ≈ '+n(x,1)});},
+function(){var m=ri(4,12),k=pick([0.3,0.4,0.5,0.6,0.8]),ac=m/k;
+  return mk('ABC مثلث قائم في B، ⟦AB = '+m+' cm⟧ و ⟦sin C = '+k+'⟧. فإن طول ⟦AC⟧ يساوي:',
+    {v:m,h:Math.sqrt(ac*ac-m*m),side:{v:m+' cm',hyp:['AC = ?','AC = ?']}},ac,[m*k,m/(1-k),m+m*k],fl,
+    {t:'AB مقابل للزاوية C والمطلوب الوتر.',m:'sin C = AB / AC  →  AC = '+m+' / '+k+' = '+n(ac,1)});},
+function(){var th=ri(25,60),d=ri(8,24),ab=d/sin(th);
+  return mk('عبر سباح من A إلى B فجرفه التيار. المسافة بين الضفتين ⟦BD = '+d+' m⟧ والزاوية عند A تساوي ⟦'+th+D+'⟧. المسافة التي قطعها السباح AB تساوي تقريباً (بالمتر):',
+    {v:d,h:d/tan(th),names:{L:'A',R:'D',T:'B'},side:{v:d+' m',hyp:['AB = ?','AB = ?']},ang:{L:th+D}},ab,[d/cos(th),d*sin(th),d/tan(th)],fl,
+    {t:'BD مقابل للزاوية A والمطلوب الوتر AB.',m:'AB = '+d+' / sin('+th+D+') ≈ '+n(ab,1)+' m'});},
+function(){var a=ri(4,12),b=ri(5,14);if(a===b)b++;var c=Math.sqrt(a*a+b*b);
+  return mk('في المثلث ABC القائم في B: ⟦AB = '+a+' cm⟧ و ⟦BC = '+b+' cm⟧. طول الوتر ⟦AC⟧ يساوي تقريباً:',
+    {v:a,h:b,side:{v:a+' cm',h:b+' cm',hyp:['AC = ?','AC = ?']}},c,[a+b,Math.sqrt(Math.abs(b*b-a*a)),(a+b)/2],fl,
+    {t:'نستخدم نظرية فيثاغورث.',m:'AC = √('+a+'² + '+b+'²) = √'+(a*a+b*b)+' ≈ '+n(c,1)});},
+function(){var th=ri(20,70);if(th===45)th=50;
+  return mk('في مثلث قائم الزاوية قياس إحدى زاويتيه الحادتين ⟦'+th+D+'⟧. قياس الزاوية الحادة الأخرى يساوي:',
+    null,90-th,[th,180-th,90+th],fi,
+    {t:'مجموع الزاويتين الحادتين في المثلث القائم يساوي 90°.',m:'90° − '+th+'° = '+(90-th)+D});},
+function(){var L=pick([4,5,6,7,8]),d=pick([1,1.5,2]),ht=Math.sqrt(L*L-d*d);
+  return mk('يستند سلم طوله '+L+' م بطرفه على حائط عمودي وبطرفه الآخر على أرض أفقية يبعد '+d+' م عن الحائط. ارتفاع طرف السلم عن الأرض يساوي تقريباً (بالمتر):',
+    {v:ht,h:d,names:{L:'B',R:'O',T:'A'},side:{hyp:L+' m',h:d+' m',v:['?','?']}},ht,[L-d,Math.sqrt(L*L+d*d),L*cos(30)],fl,
+    {t:'الارتفاع ضلع في مثلث قائم وتره السلم.',m:'h = √('+L+'² − '+d+'²) ≈ '+n(ht,1)+' m'});},
+function(){var al=ri(25,65),ab=ri(6,14),cb=ab*tan(al);
+  return mk('في المثلث ABC القائم في B: ⟦α = '+al+D+'⟧ و ⟦AB = '+ab+' cm⟧. طول الضلع ⟦CB⟧ يساوي تقريباً:',
+    {v:ab,h:cb,side:{v:ab+' cm',h:['CB = ?','CB = ?']},ang:{T:'α = '+al+D}},cb,[ab/tan(al),ab*cos(al),ab/cos(al)],fl,
+    {t:'CB مقابل للزاوية α وAB مجاور لها، فنستخدم الظل.',m:'CB = '+ab+' tan('+al+D+') ≈ '+n(cb,1)});},
+function(){var H=ri(20,50),th=ri(20,70),bc=H*cos(th);
+  return mk('في المثلث ABC القائم في C: ⟦BA = '+H+' cm⟧ و ⟦m(B) = '+th+D+'⟧. طول الضلع ⟦BC⟧ يساوي تقريباً:',
+    {v:H*sin(th),h:bc,names:{L:'B',R:'C',T:'A'},side:{hyp:H+' cm',h:['BC = ?','BC = ?']},ang:{L:th+D}},bc,[H*sin(th),H/cos(th),H*tan(th)],fl,
+    {t:'BC مجاور للزاوية B والوتر معلوم، فنستخدم جيب التمام.',m:'BC = '+H+' cos('+th+D+') ≈ '+n(bc,1)});},
+function(){
+  var th,H,a,ok=Math.random()<0.5;
+  if(ok){H=pick([10,12,14,16,18,20]);a=H/2;th=30;}
+  else{do{th=pick([35,40,45,50,55]);H=ri(10,16);a=ri(4,H-3);}while(Math.abs(sin(th)-a/H)<0.05);}
+  var order=shuffle([0,1,2,3]);
+  var correct=ok?'نعم، المعطيات متسقة':'لا، المعطيات متناقضة';
+  var opts=[correct,ok?'لا، المعطيات متناقضة':'نعم، المعطيات متسقة','نعم، دائماً عند معرفة ضلعين وزاوية','لا، لأن المثلث ليس قائماً'];
+  return{q:'في المثلث ABC القائم في B: ⟦AC = '+H+'⟧ و ⟦AB = '+a+'⟧ و ⟦C = '+th+D+'⟧. هل يمكن حل المثلث بهذه المعطيات؟',
+    spec:{v:a,h:Math.sqrt(H*H-a*a),side:{v:String(a),hyp:String(H)},ang:{L:th+D}},
+    opts:order.map(function(i){return opts[i];}),ans:order.indexOf(0),pick:-1,
+    exp:{t:'نقارن sin C بالنسبة AB ÷ AC. إذا تساويا فالمعطيات متسقة.',m:'sin('+th+D+') = '+n(sin(th),4)+'   ,   '+a+'/'+H+' = '+n(a/H,4)}};}
+];
+
+var ex={screen:'intro',name:'',qs:[],i:0};
+var examBox=el('div');
+
+function examIntro(){
+  examBox.replaceChildren();
+  var c=el('section','card exam-intro');
+  c.appendChild(el('h2',null,'اختبار البند ⁦3-2⁩: حل المثلث القائم'));
+  c.appendChild(P('الاختبار من 10 أسئلة اختيار من متعدد على أفكار الدرس، وفي كل مرة تتغير الأرقام. يمكنك الرجوع إلى سؤال سابق وتغيير إجابتك قبل الإنهاء. استخدم الآلة الحاسبة على وضع الدرجات.'));
+  var f=el('div');
+  var lb=el('label','fl','اسم الطالب (الاسم الأول واسم العائلة على الأقل)');lb.htmlFor='stu-name';
+  var inp=el('input','input');inp.id='stu-name';inp.type='text';inp.autocomplete='off';inp.value=ex.name;inp.placeholder='اكتب اسمك هنا';
+  f.appendChild(lb);f.appendChild(inp);c.appendChild(f);
+  var cl=el('label','chk');
+  var cb=el('input');cb.type='checkbox';cb.id='stu-ok';
+  cl.appendChild(cb);cl.appendChild(el('span',null,'أؤكد أن هذا اسمي الصحيح، وسيظهر في نتيجتي التي أرسلها للمعلم.'));
+  c.appendChild(cl);
+  var go=el('button','btn btn-primary','ابدأ الاختبار');go.type='button';go.disabled=true;
+  c.appendChild(go);
+  function valid(){var v=inp.value.trim().split(/\s+/).filter(Boolean);return v.length>=2&&inp.value.trim().length>=5&&cb.checked;}
+  function upd(){go.disabled=!valid();}
+  inp.addEventListener('input',upd);cb.addEventListener('change',upd);
+  go.addEventListener('click',function(){
+    if(!valid())return;
+    ex.name=inp.value.trim().replace(/\s+/g,' ');
+    ex.qs=shuffle(QT).slice(0,10).map(function(g){return g();});
+    ex.i=0;ex.screen='run';examRender();
+  });
+  examBox.appendChild(c);
+}
+function examRun(){
+  examBox.replaceChildren();
+  var q=ex.qs[ex.i],c=el('section','card');
+  var meta=el('div','qmeta');
+  meta.appendChild(el('span',null,'اختبار البند ⁦3-2⁩ · السؤال '+(ex.i+1)+' من '+ex.qs.length));
+  meta.appendChild(el('span',null,ex.name));
+  c.appendChild(meta);
+  var bar=el('div','bar');var bi=el('i');bi.style.width=((ex.i+1)/ex.qs.length*100)+'%';bar.appendChild(bi);c.appendChild(bar);
+  c.appendChild(rich(q.q,el('p','q-text')));
+  if(q.spec){var fg=el('div','fig');fg.appendChild(drawTri(q.spec,false));c.appendChild(fg);}
+  var og=el('div','opts');og.setAttribute('role','radiogroup');og.setAttribute('aria-label','الخيارات');
+  q.opts.forEach(function(t,idx){
+    var b=el('button','opt',t);b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',q.pick===idx?'true':'false');
+    b.addEventListener('click',function(){q.pick=idx;examRender();});
+    og.appendChild(b);
+  });
+  c.appendChild(og);
+  var nav=el('div','nav');
+  var prev=el('button','btn','السابق');prev.type='button';prev.disabled=ex.i===0;
+  prev.addEventListener('click',function(){ex.i--;examRender();});
+  var last=ex.i===ex.qs.length-1;
+  var next=el('button','btn btn-primary',last?'إنهاء وعرض النتيجة':'التالي');next.type='button';next.disabled=q.pick<0;
+  next.addEventListener('click',function(){if(last){ex.screen='result';}else ex.i++;examRender();});
+  nav.appendChild(prev);nav.appendChild(next);c.appendChild(nav);
+  examBox.appendChild(c);
+}
+function examResult(){
+  examBox.replaceChildren();
+  var sc=ex.qs.filter(function(q){return q.pick===q.ans;}).length,tot=ex.qs.length,pc=Math.round(sc/tot*100);
+  var verdict=pc>=90?'ممتاز':pc>=75?'جيد جداً':pc>=60?'جيد':'تحتاج إلى مراجعة الشرح التفاعلي';
+  var c=el('section','card res-top');
+  c.appendChild(el('h2',null,'نتيجة اختبار البند ⁦3-2⁩'));
+  c.appendChild(el('p',null,'الطالب: '+ex.name));
+  var big=el('div','score',sc+' / '+tot);big.dir='ltr';big.style.textAlign='right';
+  c.appendChild(big);
+  c.appendChild(el('p',null,'النسبة '+pc+'% — '+verdict));
+  var d=new Date(),ds=d.toLocaleDateString('ar-EG');
+  var msg='نتيجة اختبار البند ⁦3-2⁩ (حل المثلث القائم)\nالصف: العاشر\nاسم الطالب: '+ex.name+'\nالدرجة: '+sc+' من '+tot+' ('+pc+'%)\nالتاريخ: '+ds;
+  c.appendChild(el('div','msgbox',msg));
+  var acts=el('div','ctr');
+  var wa=el('a','btn btn-primary','أرسل نتيجتي للمعلم عبر واتساب');
+  wa.href='https://wa.me/'+cfg.wa+'?text='+encodeURIComponent(msg);wa.target='_blank';wa.rel='noopener noreferrer';
+  var again=el('button','btn','اختبار جديد بأرقام جديدة');again.type='button';
+  again.addEventListener('click',function(){ex.screen='intro';examRender();});
+  acts.appendChild(wa);acts.appendChild(again);c.appendChild(acts);
+  c.appendChild(P('يفتح الزر واتساب ورسالة جاهزة، وعليك الضغط على إرسال بنفسك.','pending'));
+  examBox.appendChild(c);
+  var rv=el('div','review');
+  ex.qs.forEach(function(q,i){
+    var dt=el('details'),sm=el('summary');
+    var okq=q.pick===q.ans;
+    sm.appendChild(document.createTextNode('السؤال '+(i+1)+': '));
+    sm.appendChild(el('span',okq?'good':'bad',okq?'إجابة صحيحة':'إجابة خاطئة'));
+    dt.appendChild(sm);
+    dt.appendChild(rich(q.q,el('p','q-text')));
+    var yo=el('p');yo.appendChild(document.createTextNode('إجابتك: '));yo.appendChild(el('bdi','m',q.opts[q.pick]));dt.appendChild(yo);
+    var co=el('p');co.appendChild(document.createTextNode('الإجابة الصحيحة: '));co.appendChild(el('bdi','m',q.opts[q.ans]));dt.appendChild(co);
+    dt.appendChild(P(q.exp.t));dt.appendChild(M(q.exp.m));
+    rv.appendChild(dt);
+  });
+  examBox.appendChild(rv);
+}
+function examRender(){
+  if(ex.screen==='intro')examIntro();else if(ex.screen==='run')examRun();else examResult();
+  window.scrollTo(0,0);
+}
+
+/* ---------- teacher panel ---------- */
+function buildDoc(newCfg){
+  var hs=document.head.querySelector('style');
+  if(!hs)return null;
+  var css=document.getElementById('pageCss').textContent;
+  var js=document.getElementById('pageJs').textContent;
+  var cj=JSON.stringify(newCfg).replace(/</g,'\\u003c');
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+hs.textContent+'</style></head><body>'
+    +'<title>'+TITLE+'</title>'+META+FONT
+    +'<style id="pageCss">'+css+'</style><div id="app"></div>'
+    +'<script id="cfg" type="application/json">'+cj+'<\/script>'
+    +'<script id="pageJs">'+js+'<\/script></body></html>';
+}
+function teacherPanel(){
+  var d=el('details','card teacher');
+  d.appendChild(el('summary',null,'لوحة المعلم (تظهر لك فقط)'));
+  var g=el('div','grid');
+  var a=el('div'),la=el('label','fl','كلمة سر دخول الطلاب الجديدة');la.htmlFor='t-pw';
+  var ia=el('input','input');ia.id='t-pw';ia.type='text';ia.autocomplete='off';ia.placeholder='اتركها فارغة للإبقاء على الحالية';
+  a.appendChild(la);a.appendChild(ia);a.appendChild(el('div','hint','عند تغييرها يُطلب من كل الطلاب إدخال الكلمة الجديدة.'));
+  var b=el('div'),lb=el('label','fl','رقم واتساب المعلم لاستلام النتائج');lb.htmlFor='t-wa';
+  var ib=el('input','input');ib.id='t-wa';ib.type='text';ib.inputMode='numeric';ib.value=cfg.wa;ib.dir='ltr';
+  b.appendChild(lb);b.appendChild(ib);b.appendChild(el('div','hint','بصيغة دولية بدون علامة + (مثال: 96569943365).'));
+  g.appendChild(a);g.appendChild(b);d.appendChild(g);
+  var row=el('div','ctr');
+  var sv=el('button','btn btn-primary','حفظ التغييرات');sv.type='button';
+  var st=el('p','err');st.setAttribute('role','status');
+  row.appendChild(sv);d.appendChild(row);d.appendChild(st);
+  d.appendChild(el('div','hint','الحفظ يعيد تحميل الصفحة لكل من يفتحها الآن، فتجنب الحفظ أثناء أداء طالب للاختبار.'));
+  function say(t,good){st.textContent=t;st.className=good?'ok':'err';}
+  sv.addEventListener('click',function(){
+    var np=norm(ia.value),wa=ib.value.replace(/\D/g,'');
+    if(!wa||wa.length<8){say('أدخل رقم واتساب صحيحاً بصيغة دولية.');return;}
+    if(!np&&wa===cfg.wa){say('لا توجد تغييرات للحفظ.');return;}
+    if(np&&np.length<4){say('كلمة السر 4 أحرف أو أرقام على الأقل.');return;}
+    sv.disabled=true;say('جارٍ الحفظ...',true);
+    var salt=Math.random().toString(36).slice(2,10);
+    var p=np?sha(salt+':'+np):Promise.resolve(cfg.pw);
+    p.then(function(h){
+      var nc={pw:h,salt:np?salt:cfg.salt,wa:wa};
+      var html=buildDoc(nc);
+      if(!html)throw {code:'no_skeleton'};
+      return window.claude.use('artifact').then(function(art){
+        if(!art)throw {code:'not_granted'};
+        return art.publish(html);
+      });
+    }).then(function(){say('تم الحفظ، وستُحدَّث الصفحة الآن.',true);})
+    .catch(function(e){
+      sv.disabled=false;
+      var c=e&&e.code;
+      if(c==='conflict')return;
+      say(c==='not_writer'||c==='not_granted'||c==='consent_required'?'هذا الحساب لا يملك صلاحية تعديل الصفحة.':c==='rate_limited'?'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.':'تعذر الحفظ الآن، أعد المحاولة.');
+    });
+  });
+  return d;
+}
+
+/* ---------- screens ---------- */
+function showGate(){
+  app.replaceChildren();
+  var w=el('div','wrap');
+  w.appendChild(brand());
+  var grid=el('div','gate');
+  var f=el('form','card gate-form');
+  f.noValidate=true;
+  f.appendChild(el('span','chip','الصف العاشر'));
+  f.appendChild(el('h2',null,'الدخول إلى الدرس'));
+  f.appendChild(el('p','lead','أدخل كلمة السر التي أعطاها لك المعلم لفتح الشرح التفاعلي والاختبار.'));
+  var box=el('div');
+  var lb=el('label','fl','كلمة السر');lb.htmlFor='pw';
+  var inp=el('input','input');inp.id='pw';inp.type='password';inp.autocomplete='off';inp.dir='ltr';
+  box.appendChild(lb);box.appendChild(inp);
+  var er=el('p','err');er.setAttribute('role','alert');box.appendChild(er);
+  f.appendChild(box);
+  var go=el('button','btn btn-primary','دخول');go.type='submit';f.appendChild(go);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=norm(inp.value);
+    if(!v){er.textContent='اكتب كلمة السر أولاً.';return;}
+    sha(cfg.salt+':'+v).then(function(h){
+      if(h===cfg.pw){ls('mh10_ok',h);showApp();}
+      else{er.textContent='كلمة السر غير صحيحة، تأكد منها مع المعلم.';inp.select();}
+    }).catch(function(){er.textContent='تعذر التحقق من كلمة السر في هذا المتصفح.';});
+  });
+  grid.appendChild(f);
+  var ln=el('div','links');
+  function link(cls,ic,href,main,num){
+    var a=el('a','lnk '+cls);a.href=href;a.target='_blank';a.rel='noopener noreferrer';
+    var i=el('div','ic');i.appendChild(icon(ic));a.appendChild(i);
+    var s=el('span',null,main);
+    if(num){s.appendChild(el('bdi','num',num));}
+    a.appendChild(s);ln.appendChild(a);
+  }
+  link('c-wa','wa','https://wa.me/96569943365','للاستفسارات اضغط هنا','+96569943365');
+  link('c-tg','tg','https://t.me/+pjyOcLAg1NY3ZTRk','انضم إلى التليجرام لمزيد من الملفات');
+  link('c-ig','ig','https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&utm_source=qr','للمزيد من الاختبارات انضم إلى انستجرام');
+  link('c-grp','grp','https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO','انضم إلى مجتمع الواتساب');
+  link('c-call','call','https://wa.me/201023083227','اضغط هنا للتواصل');
+  grid.appendChild(ln);
+  w.appendChild(grid);
+  app.appendChild(w);
+}
+var mainBuilt=false,tabs={};
+function setTab(name){
+  ['explain','exam'].forEach(function(k){
+    var on=k===name;
+    tabs[k].btn.setAttribute('aria-selected',on?'true':'false');
+    tabs[k].panel.hidden=!on;
+  });
+}
+function route(){var h=location.hash.replace('#','');setTab(h==='exam'?'exam':'explain');}
+function showApp(){
+  app.replaceChildren();
+  var w=el('div','wrap');
+  var top=el('div','top');
+  top.appendChild(brand());
+  top.appendChild(el('span','chip','الصف العاشر'));
+  w.appendChild(top);
+  if(isTeacher)w.appendChild(teacherPanel());
+  var ls_=el('div','lesson');
+  ls_.appendChild(el('h1',null,'الصف العاشر — البند ⁦3-2⁩: حل المثلث القائم'));
+  ls_.appendChild(el('p',null,'الوحدة الثالثة، البند ⁦3-2⁩ (Solving Right Triangle)'));
+  w.appendChild(ls_);
+  var tl=el('div','tabs');tl.setAttribute('role','tablist');
+  [['explain','شرح تفاعلي'],['exam','الاختبار']].forEach(function(t){
+    var b=el('button','tab',t[1]);b.type='button';b.setAttribute('role','tab');
+    b.addEventListener('click',function(){if(location.hash!=='#'+t[0])location.hash=t[0];else setTab(t[0]);});
+    tl.appendChild(b);tabs[t[0]]={btn:b};
+  });
+  w.appendChild(tl);
+  var pe=el('div');pe.setAttribute('role','tabpanel');pe.appendChild(explainPanel());
+  var px=el('div');px.setAttribute('role','tabpanel');px.appendChild(examBox);
+  tabs.explain.panel=pe;tabs.exam.panel=px;
+  w.appendChild(pe);w.appendChild(px);
+  w.appendChild(el('footer',null,TITLE+' · الصف العاشر'));
+  app.appendChild(w);
+  ex.screen='intro';examIntro();
+  route();
+  if(!mainBuilt){window.addEventListener('hashchange',route);mainBuilt=true;}
+}
+
+/* ---------- boot ---------- */
+var stored=ls('mh10_ok');
+if(cfg.pw&&stored===cfg.pw)showApp();else showGate();
+try{
+  if(window.claude&&window.claude.use){
+    window.claude.use('user').then(function(u){
+      if(!u)return null;
+      return u.canEdit();
+    }).then(function(ok){
+      if(ok){isTeacher=true;showApp();}
+    }).catch(function(){});
+  }
+}catch(e){}
+})();
+</script>
+
+</body></html>
